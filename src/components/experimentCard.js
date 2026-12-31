@@ -25,12 +25,13 @@ export function renderExperimentCard(experiment, progress = null) {
         <span class="status-pill">${escapeHtml(statusLabel)}</span>
       </div>
       <div class="experiment-card__meta">
-        <span class="badge">${escapeHtml(experiment.category)} • ${escapeHtml(experiment.level)}</span>
+        <span class="badge">${escapeHtml(experiment.category)}</span>
+        <span class="badge badge--purple">${escapeHtml(experiment.level)}</span>
       </div>
       <h3>${escapeHtml(experiment.title)}</h3>
       <p class="muted">${escapeHtml(experiment.summary)}</p>
       <button type="button" class="btn btn--sm" data-route="experiment/${escapeHtml(experiment.id)}">
-        Open Module ${icon('arrowRight')}
+        Start Experiment ${icon('arrowRight')}
       </button>
     </article>
   `;

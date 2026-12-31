@@ -1,14 +1,14 @@
 export const plantGrowth = {
   id: 'plant-growth',
-  title: 'Plant Growth Tracker',
+  title: 'Plant Growth',
   category: 'Biology',
   level: 'Beginner',
-  summary: 'Explore how light and water affect healthy seedling growth.',
-  status: 'Module Ready',
-  objective: 'Understand the balance of sunlight, water, and time in plant germination.',
+  summary: 'Control sunlight, water, and nutrients to see how seedlings sprout and grow taller.',
+  status: 'Ready',
+  objective: 'Understand the balance of sunlight, water, and time in healthy plant germination.',
   steps: [
-    'Adjust daily sunlight and water levels.',
-    'Advance the simulation timeline.',
-    'Observe stem height and leaf development.'
+    'Adjust daily sunlight and water levels for your virtual seedling.',
+    'Advance the simulation timeline day by day.',
+    'Observe stem height, leaf count, and overall plant health.'
   ]
 };
