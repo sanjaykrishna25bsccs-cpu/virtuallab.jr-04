@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [8bc7fab] - 2026-12-31 14:10:57 IST
+
+- **Progression**: `cca4d39` --> `c442016` --> `8bc7fab`
+- **Old Commit Hash**: `cca4d39`
+- **New Commit Hash**: `8bc7fab`
+- **Timestamp (IST)**: `2026-12-31 14:10:57 IST`
+- **Commit Message**: `implement student progress dashboard`
+
+### Progression Summary
+Upgraded IndexedDB schema in `src/services/storageService.js` to v2 with a `quizScores` object store plus `saveQuizScore()` and `getAllQuizScores()`.
+Rebuilt `src/screens/progressScreen.js` into a full student progress dashboard displaying completed experiments, overall completion bar, quiz scores by category, and unlockable achievements.
+Wired automatic quiz score persistence and `quizScores` loading inside `src/scripts/main.js`.
+Verified a clean `vite build` output with zero errors across all 36 modules.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__14-00-12.log` (1.4 KB) continues the VS Code session on `virtuallab.jr-04`.
+It records Prompt 18 requesting a progress dashboard displaying completed experiments, quiz scores, achievements, and progress saved with IndexedDB.
+It also logs running `git add .` and invoking the commit progression command with message `implement student progress dashboard`.
+The logged activity matches the 4 staged files in this commit.
+
+---
+
 ## [cca4d39] - 2026-12-31 14:08:33 IST
 
 - **Progression**: `46cc0fa` --> `e0290aa` --> `cca4d39`
