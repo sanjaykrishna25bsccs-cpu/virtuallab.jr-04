@@ -2,6 +2,7 @@ const DB_NAME = 'virtuallab_jr_db';
 const DB_VERSION = 1;
 const STORE_PROGRESS = 'progress';
 const STORE_NOTES = 'notes';
+const ONBOARDING_KEY = 'virtuallab_jr_onboarded';
 
 function openDatabase() {
   return new Promise((resolve, reject) => {
@@ -75,5 +76,21 @@ export const storageService = {
     return withStore(STORE_NOTES, 'readwrite', (store) =>
       store.put({ experimentId, content, updatedAt: new Date().toISOString() })
     );
+  },
+
+  isFirstTimeUser() {
+    try {
+      return window.localStorage.getItem(ONBOARDING_KEY) !== 'true';
+    } catch {
+      return true;
+    }
+  },
+
+  completeOnboarding() {
+    try {
+      window.localStorage.setItem(ONBOARDING_KEY, 'true');
+    } catch {
+      // Ignore storage quota / privacy mode errors
+    }
   }
 };

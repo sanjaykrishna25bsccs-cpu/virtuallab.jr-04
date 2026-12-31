@@ -6,20 +6,35 @@ import { experiments } from '../experiments/index.js';
 import { progressService } from '../services/progressService.js';
 import { storageService } from '../services/storageService.js';
 import { qs, qsa } from '../utils/dom.js';
-import { getInitialRoute, getNavRoute, parseRoute, renderRoute } from './router.js';
+import { getNavRoute, isFullScreenRoute, parseRoute, renderRoute } from './router.js';
 
+const SPLASH_DURATION_MS = 1800;
 const appRoot = qs('#app');
-let currentRoute = getInitialRoute();
+const initialHash = window.location.hash.replace(/^#/, '').trim();
+let currentRoute = initialHash ? parseRoute(initialHash) : { name: 'splash', param: null };
 let activeCategory = 'All';
+let splashTimer = null;
 
-function navigateTo(rawRoute) {
+function navigateTo(rawRoute, { replaceHash = false } = {}) {
   const nextRoute = parseRoute(rawRoute);
   currentRoute = nextRoute;
   const hash = nextRoute.param ? `${nextRoute.name}/${nextRoute.param}` : nextRoute.name;
-  if (window.location.hash !== `#${hash}`) {
+  if (replaceHash) {
+    window.history.replaceState(null, '', `#${hash}`);
+  } else if (window.location.hash !== `#${hash}`) {
     window.location.hash = hash;
   }
   renderApp();
+}
+
+function scheduleSplashTransition() {
+  if (splashTimer) clearTimeout(splashTimer);
+  splashTimer = setTimeout(() => {
+    const splashEl = qs('.splash-screen', appRoot);
+    if (splashEl) splashEl.classList.add('splash-screen--exit');
+    const targetRoute = storageService.isFirstTimeUser() ? 'welcome' : 'home';
+    setTimeout(() => navigateTo(targetRoute, { replaceHash: true }), 260);
+  }, SPLASH_DURATION_MS);
 }
 
 async function hydrateExperimentScreen(experimentId) {
@@ -57,6 +72,14 @@ function bindEvents() {
     });
   }
 
+  const onboardingBtn = qs('[data-action="complete-onboarding"]', appRoot);
+  if (onboardingBtn) {
+    onboardingBtn.addEventListener('click', () => {
+      storageService.completeOnboarding();
+      navigateTo('home');
+    });
+  }
+
   const saveNoteBtn = qs('[data-action="save-note"]', appRoot);
   if (saveNoteBtn) {
     saveNoteBtn.addEventListener('click', async () => {
@@ -75,6 +98,15 @@ function bindEvents() {
 }
 
 async function renderApp() {
+  if (isFullScreenRoute(currentRoute)) {
+    appRoot.innerHTML = renderRoute(currentRoute);
+    bindEvents();
+    if (currentRoute.name === 'splash') {
+      scheduleSplashTransition();
+    }
+    return;
+  }
+
   const summary = await progressService.getSummary(experiments.length);
   const navRoute = getNavRoute(currentRoute);
 
