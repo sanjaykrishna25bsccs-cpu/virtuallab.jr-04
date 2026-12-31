@@ -1161,6 +1161,97 @@
   }
 }
 
+/* Chemical Reaction Simulator */
+.rx-selectors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.rx-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.rx-select {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 9px 10px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  background: #ffffff;
+  color: var(--color-text);
+}
+
+.rx-select:focus {
+  outline: 2px solid var(--color-purple-500);
+  border-color: var(--color-blue-500);
+}
+
+.rx-beaker-svg {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+}
+
+.rx-liquid {
+  transition: fill 0.45s ease;
+}
+
+.rx-bubbles--active circle {
+  animation: bubbleRise 1.5s ease-in-out infinite;
+}
+
+.rx-bubbles--active circle:nth-child(2) {
+  animation-delay: 0.25s;
+}
+.rx-bubbles--active circle:nth-child(3) {
+  animation-delay: 0.5s;
+}
+.rx-bubbles--active circle:nth-child(4) {
+  animation-delay: 0.75s;
+}
+.rx-bubbles--active circle:nth-child(5) {
+  animation-delay: 1s;
+}
+
+.rx-report {
+  background: var(--color-purple-50);
+  border: 1px solid var(--color-purple-100);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: fadeSlideUp 0.28s ease-out both;
+}
+
+.rx-report[hidden] {
+  display: none;
+}
+
+.rx-report h4 {
+  color: var(--color-purple-800);
+}
+
+@keyframes bubbleRise {
+  0% {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-28px);
+    opacity: 0;
+  }
+}
+
 @media (max-width: 480px) {
   .hero-card {
     flex-direction: column;

@@ -1,5 +1,6 @@
 import { getExperimentById } from '../experiments/index.js';
 import { renderCircuitSimulator } from '../experiments/simulations/circuitSimulator.js';
+import { renderReactionSimulator } from '../experiments/simulations/reactionSimulator.js';
 import { escapeHtml } from '../utils/dom.js';
 import { getCategoryIcon, icon } from '../utils/icons.js';
 
@@ -33,6 +34,7 @@ export function renderExperimentScreen(experimentId) {
     </section>
 
     ${experiment.id === 'electrical-circuits' ? renderCircuitSimulator() : ''}
+    ${experiment.id === 'chemical-reactions' ? renderReactionSimulator() : ''}
 
     <article class="card accent-blue" style="margin-top: 14px;">
       <h3>Guided Steps</h3>
