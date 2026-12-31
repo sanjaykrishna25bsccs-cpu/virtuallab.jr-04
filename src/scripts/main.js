@@ -17,6 +17,8 @@ const appRoot = qs('#app');
 const initialHash = window.location.hash.replace(/^#/, '').trim();
 let currentRoute = initialHash ? parseRoute(initialHash) : { name: 'splash', param: null };
 let activeCategory = 'All';
+let activeDifficulty = 'All';
+let searchQuery = '';
 let quizCategory = 'All';
 let quizAnswers = {};
 let onboardingStep = 0;
@@ -71,6 +73,31 @@ function bindEvents() {
   qsa('[data-category]', appRoot).forEach((chip) => {
     chip.addEventListener('click', () => {
       activeCategory = chip.getAttribute('data-category') || 'All';
+      renderApp();
+    });
+  });
+
+  const labsSearch = qs('[data-labs-search]', appRoot);
+  if (labsSearch) {
+    labsSearch.addEventListener('input', () => {
+      searchQuery = labsSearch.value;
+      renderApp();
+    });
+  }
+
+  const labsDifficulty = qs('[data-labs-difficulty]', appRoot);
+  if (labsDifficulty) {
+    labsDifficulty.addEventListener('change', () => {
+      activeDifficulty = labsDifficulty.value || 'All';
+      renderApp();
+    });
+  }
+
+  qsa('[data-action="clear-lab-filters"]', appRoot).forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeCategory = 'All';
+      activeDifficulty = 'All';
+      searchQuery = '';
       renderApp();
     });
   });
@@ -287,6 +314,8 @@ async function renderApp() {
       <main class="app-content">
         ${renderRoute(currentRoute, {
           category: activeCategory,
+          difficulty: activeDifficulty,
+          searchQuery,
           quizCategory,
           quizAnswers,
           quizScores,
