@@ -7,9 +7,18 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "cap:copy": "cap copy",
+    "cap:sync": "cap sync",
+    "cap:android:add": "cap add android",
+    "cap:android:sync": "cap sync android"
   },
   "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
     "vite": "^6.0.0"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1"
   }
 }
