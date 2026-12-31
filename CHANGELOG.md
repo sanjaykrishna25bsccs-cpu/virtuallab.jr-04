@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [d294211] - 2026-12-31 13:59:46 IST
+
+- **Progression**: `f577261` --> `bc0f997` --> `d294211`
+- **Old Commit Hash**: `f577261`
+- **New Commit Hash**: `d294211`
+- **Timestamp (IST)**: `2026-12-31 13:59:46 IST`
+- **Commit Message**: `improve experiments comtrols`
+
+### Progression Summary
+Added a Voltage slider (`3V`–`12V`) and Circuit Mode dropdown (`Series`, `Parallel`, `With Resistor`) to `circuitSimulator.js`, dynamically adjusting bulb glow brightness and calculated current (`mA`).
+Added a Temperature slider (`10°C`–`80°C`) to `reactionSimulator.js` with live readouts and reaction-rate feedback notes.
+Added a Soil Type dropdown (`Loamy`, `Sandy`, `Clay`) to `plantSimulator.js` affecting growth speed and care tips.
+Verified a clean `vite build` output with zero errors across all 36 modules.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__13-00-00.log` (5.9 KB) continues the VS Code session on `virtuallab.jr-04`.
+It records Prompt 14 requesting functional sliders, buttons, dropdowns, reset options, and feedback across all simulators.
+It also logs running `git add .` and invoking the commit progression command with message `improve experiments comtrols`.
+The logged activity matches the 4 staged files in this commit.
+
+---
+
 ## [f577261] - 2026-12-31 13:55:58 IST
 
 - **Progression**: `becc568` --> `7b982cb` --> `f577261`
