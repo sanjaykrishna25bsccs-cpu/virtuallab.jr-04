@@ -178,6 +178,35 @@ function bindEvents() {
     });
   }
 
+  const profileForm = qs('[data-profile-form]', appRoot);
+  if (profileForm) {
+    const nameInput = qs('[data-profile-name]', profileForm);
+    const iconInput = qs('[data-profile-icon]', profileForm);
+    const statusEl = qs('[data-profile-status]', profileForm);
+
+    qsa('[data-profile-icon-choice]', profileForm).forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const chosen = btn.getAttribute('data-profile-icon-choice') || 'user';
+        iconInput.value = chosen;
+        qsa('[data-profile-icon-choice]', profileForm).forEach((b) =>
+          b.classList.toggle('chip--active', b === btn)
+        );
+      });
+    });
+
+    profileForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const name = nameInput.value.trim() || 'Young Scientist';
+      const iconName = iconInput.value || 'user';
+      try {
+        await storageService.saveProfile({ name, iconName });
+        renderApp();
+      } catch {
+        if (statusEl) statusEl.textContent = 'Storage unavailable';
+      }
+    });
+  }
+
   const nbForm = qs('[data-nb-form]', appRoot);
   if (nbForm) {
     const expSelect = qs('[data-nb-exp]', nbForm);
@@ -244,10 +273,11 @@ async function renderApp() {
     return;
   }
 
-  const [summary, notes, quizScores] = await Promise.all([
+  const [summary, notes, quizScores, profile] = await Promise.all([
     progressService.getSummary(experiments.length),
     storageService.getAllNotes().catch(() => []),
-    storageService.getAllQuizScores().catch(() => [])
+    storageService.getAllQuizScores().catch(() => []),
+    storageService.getProfile().catch(() => null)
   ]);
   const navRoute = getNavRoute(currentRoute);
 
@@ -260,6 +290,7 @@ async function renderApp() {
           quizCategory,
           quizAnswers,
           quizScores,
+          profile,
           summary,
           notes,
           notesCount: notes.length,

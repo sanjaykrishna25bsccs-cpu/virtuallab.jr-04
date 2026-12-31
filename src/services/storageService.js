@@ -1,8 +1,9 @@
 const DB_NAME = 'virtuallab_jr_db';
-const DB_VERSION = 2;
+const DB_VERSION = 3;
 const STORE_PROGRESS = 'progress';
 const STORE_NOTES = 'notes';
 const STORE_QUIZ = 'quizScores';
+const STORE_PROFILE = 'profile';
 const ONBOARDING_KEY = 'virtuallab_jr_onboarded';
 
 function openDatabase() {
@@ -24,6 +25,9 @@ function openDatabase() {
       }
       if (!db.objectStoreNames.contains(STORE_QUIZ)) {
         db.createObjectStore(STORE_QUIZ, { keyPath: 'category' });
+      }
+      if (!db.objectStoreNames.contains(STORE_PROFILE)) {
+        db.createObjectStore(STORE_PROFILE, { keyPath: 'id' });
       }
     };
 
@@ -106,6 +110,23 @@ export const storageService = {
     if (!this.isAvailable()) return null;
     return withStore(STORE_QUIZ, 'readwrite', (store) =>
       store.put({ category, correct, total, updatedAt: new Date().toISOString() })
+    );
+  },
+
+  async getProfile() {
+    if (!this.isAvailable()) return null;
+    return (await withStore(STORE_PROFILE, 'readonly', (store) => store.get('student'))) || null;
+  },
+
+  async saveProfile({ name, iconName }) {
+    if (!this.isAvailable()) return null;
+    return withStore(STORE_PROFILE, 'readwrite', (store) =>
+      store.put({
+        id: 'student',
+        name: name || 'Young Scientist',
+        iconName: iconName || 'user',
+        updatedAt: new Date().toISOString()
+      })
     );
   },
 
