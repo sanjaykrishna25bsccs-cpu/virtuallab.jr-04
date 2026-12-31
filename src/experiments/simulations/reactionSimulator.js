@@ -138,6 +138,13 @@ export function renderReactionSimulator() {
         </label>
       </div>
 
+      <div class="plant-sliders">
+        <label class="rx-field">
+          <span class="muted">Temperature: <strong data-rx-temp-val>25°C</strong></span>
+          <input type="range" min="10" max="80" value="25" data-rx-temp-slider />
+        </label>
+      </div>
+
       <div class="circuit-board">
         <svg class="rx-beaker-svg" viewBox="0 0 260 200" role="img" aria-label="Animated reaction beaker">
           <!-- Bubbles (shown when fizz is true) -->
@@ -213,6 +220,8 @@ export function mountReactionSimulator(root) {
 
   const selectA = container.querySelector('[data-rx-a]');
   const selectB = container.querySelector('[data-rx-b]');
+  const tempSlider = container.querySelector('[data-rx-temp-slider]');
+  const tempVal = container.querySelector('[data-rx-temp-val]');
   const liquid = container.querySelector('[data-rx-liquid]');
   const bubbles = container.querySelector('[data-rx-bubbles]');
   const badge = container.querySelector('[data-rx-badge]');
@@ -228,20 +237,34 @@ export function mountReactionSimulator(root) {
   selectA.value = 'baking-soda';
   selectB.value = 'vinegar';
 
+  tempSlider.addEventListener('input', () => {
+    tempVal.textContent = `${tempSlider.value}°C`;
+  });
+
   function resetBeaker() {
+    tempSlider.value = '25';
+    tempVal.textContent = '25°C';
     liquid.setAttribute('fill', '#dbeafe');
     bubbles.classList.remove('rx-bubbles--active');
     bubbles.setAttribute('opacity', '0');
     badge.textContent = 'Ready to Mix';
     badge.classList.remove('status-pill--active');
     typeEl.textContent = '—';
-    tempEl.textContent = 'Room Temp';
+    tempEl.textContent = '25°C';
     gasEl.textContent = 'None';
     report.hidden = true;
   }
 
   container.querySelector('[data-rx-action="mix"]').addEventListener('click', () => {
+    const tempC = Number(tempSlider.value);
     const result = evaluateReaction(selectA.value, selectB.value);
+    const speedNote =
+      tempC >= 50
+        ? ` Warm temperature (${tempC}°C) speeds up particle collisions!`
+        : tempC <= 15
+          ? ` Cool temperature (${tempC}°C) slows the reaction rate.`
+          : '';
+
     liquid.setAttribute('fill', result.color);
     bubbles.setAttribute('opacity', result.fizz ? '1' : '0');
     bubbles.classList.toggle('rx-bubbles--active', result.fizz);
@@ -249,11 +272,11 @@ export function mountReactionSimulator(root) {
     badge.textContent = result.type;
     badge.classList.toggle('status-pill--active', result.fizz || result.type === 'pH Color Change');
     typeEl.textContent = result.type;
-    tempEl.textContent = result.temp;
+    tempEl.textContent = `${tempC}°C`;
     gasEl.textContent = result.fizz ? 'Active CO₂' : 'None';
 
     titleEl.textContent = result.title;
-    obsEl.textContent = result.observation;
+    obsEl.textContent = `${result.observation}${speedNote}`;
     expEl.textContent = result.explanation;
     report.hidden = false;
   });

@@ -13,12 +13,19 @@ function getStage(progress) {
   return { index: 0, ...STAGES[0] };
 }
 
-function evaluateConditions(water, sun) {
-  if (water < 25 && sun < 25) return { status: 'Dry & Dark', delta: 2, tip: 'Add both water and sunlight so the plant can grow.' };
-  if (water < 25) return { status: 'Needs Water', delta: 4, tip: 'Soil is too dry! Increase water to help transport nutrients.' };
-  if (sun < 25) return { status: 'Needs Sunlight', delta: 5, tip: 'Low light slows photosynthesis. Increase sunlight!' };
-  if (water > 88) return { status: 'Overwatered', delta: 6, tip: 'Slightly too much water — balance water between 40% and 80% for best growth.' };
-  return { status: 'Thriving', delta: 22, tip: 'Great balance! Sunlight + water powers strong, healthy growth.' };
+const SOIL_TYPES = {
+  loamy: { label: 'Loamy Soil (Balanced)', bonus: 4, note: 'Rich loamy soil holds moisture and air evenly.' },
+  sandy: { label: 'Sandy Soil (Fast Drain)', bonus: -2, note: 'Sandy soil drains quickly — keep water higher.' },
+  clay: { label: 'Clay Soil (Heavy)', bonus: 0, note: 'Clay soil retains water — avoid overwatering.' }
+};
+
+function evaluateConditions(water, sun, soilKey = 'loamy') {
+  const soil = SOIL_TYPES[soilKey] || SOIL_TYPES.loamy;
+  if (water < 25 && sun < 25) return { status: 'Dry & Dark', delta: 2, tip: `Add both water and sunlight so the plant can grow. ${soil.note}` };
+  if (water < 25) return { status: 'Needs Water', delta: 4, tip: `Soil is too dry! Increase water to help transport nutrients. ${soil.note}` };
+  if (sun < 25) return { status: 'Needs Sunlight', delta: 5, tip: `Low light slows photosynthesis. Increase sunlight! ${soil.note}` };
+  if (water > 88) return { status: 'Overwatered', delta: 6, tip: `Slightly too much water — balance water between 40% and 80% for best growth. ${soil.note}` };
+  return { status: 'Thriving', delta: Math.max(8, 20 + soil.bonus), tip: `Great balance! Sunlight + water powers strong, healthy growth. ${soil.note}` };
 }
 
 export function renderPlantSimulator() {
@@ -109,6 +116,14 @@ export function renderPlantSimulator() {
           <span class="muted">Sunlight: <strong data-sun-val>70%</strong></span>
           <input type="range" min="0" max="100" value="70" data-plant-sun />
         </label>
+        <label class="rx-field">
+          <span class="muted">Soil Type</span>
+          <select class="rx-select" data-plant-soil>
+            <option value="loamy">Loamy Soil (Balanced)</option>
+            <option value="sandy">Sandy Soil (Fast Drain)</option>
+            <option value="clay">Clay Soil (Heavy)</option>
+          </select>
+        </label>
       </div>
 
       <div class="action-row">
@@ -126,6 +141,7 @@ export function mountPlantSimulator(root) {
 
   const waterInput = container.querySelector('[data-plant-water]');
   const sunInput = container.querySelector('[data-plant-sun]');
+  const soilSelect = container.querySelector('[data-plant-soil]');
   const waterVal = container.querySelector('[data-water-val]');
   const sunVal = container.querySelector('[data-sun-val]');
 
@@ -161,7 +177,7 @@ export function mountPlantSimulator(root) {
     waterVal.textContent = `${water}%`;
     sunVal.textContent = `${sun}%`;
 
-    const cond = evaluateConditions(water, sun);
+    const cond = evaluateConditions(water, sun, soilSelect.value);
     const stage = getStage(growth);
 
     stageEl.textContent = stage.name;
@@ -190,7 +206,7 @@ export function mountPlantSimulator(root) {
       stopAuto();
       return;
     }
-    const cond = evaluateConditions(Number(waterInput.value), Number(sunInput.value));
+    const cond = evaluateConditions(Number(waterInput.value), Number(sunInput.value), soilSelect.value);
     day += 1;
     growth = Math.min(100, growth + cond.delta);
     updateUI();
@@ -198,6 +214,7 @@ export function mountPlantSimulator(root) {
 
   waterInput.addEventListener('input', updateUI);
   sunInput.addEventListener('input', updateUI);
+  soilSelect.addEventListener('change', updateUI);
 
   container.querySelector('[data-plant-action="next-day"]').addEventListener('click', stepDay);
 
@@ -215,6 +232,7 @@ export function mountPlantSimulator(root) {
     growth = 0;
     waterInput.value = '60';
     sunInput.value = '70';
+    soilSelect.value = 'loamy';
     updateUI();
   });
 

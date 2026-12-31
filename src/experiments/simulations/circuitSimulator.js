@@ -2,7 +2,15 @@ const INITIAL_STATE = {
   batteryConnected: true,
   wiresConnected: true,
   bulbConnected: true,
-  switchClosed: false
+  switchClosed: false,
+  voltage: 9,
+  circuitMode: 'series'
+};
+
+const CIRCUIT_MODES = {
+  series: { label: 'Series (1 Bulb)', resistance: 18 },
+  parallel: { label: 'Parallel (Bright)', resistance: 12 },
+  resistor: { label: 'With Resistor (Dim)', resistance: 36 }
 };
 
 export function renderCircuitSimulator() {
@@ -91,6 +99,21 @@ export function renderCircuitSimulator() {
         <button type="button" class="btn btn--sm" data-toggle="switchClosed">Close Switch</button>
       </div>
 
+      <div class="plant-sliders">
+        <label class="rx-field">
+          <span class="muted">Voltage: <strong data-voltage-val>9V</strong></span>
+          <input type="range" min="3" max="12" step="1" value="9" data-circuit-voltage />
+        </label>
+        <label class="rx-field">
+          <span class="muted">Circuit Mode</span>
+          <select class="rx-select" data-circuit-mode>
+            <option value="series">Series (1 Bulb)</option>
+            <option value="parallel">Parallel (Bright)</option>
+            <option value="resistor">With Resistor (Dim)</option>
+          </select>
+        </label>
+      </div>
+
       <div class="action-row">
         <button type="button" class="btn btn--secondary btn--sm" data-sim-action="connect-all">
           Connect &amp; Light Bulb
@@ -122,12 +145,16 @@ export function mountCircuitSimulator(root) {
   const wirePaths = [...container.querySelectorAll('[data-wire-path]')];
   const batteryGroup = container.querySelector('[data-part="battery"]');
   const bulbGroup = container.querySelector('[data-part="bulb"]');
+  const voltageSlider = container.querySelector('[data-circuit-voltage]');
+  const voltageVal = container.querySelector('[data-voltage-val]');
+  const modeSelect = container.querySelector('[data-circuit-mode]');
 
   const toggleBtns = [...container.querySelectorAll('[data-toggle]')];
 
-  function getStatusMessage(isClosed) {
+  function getStatusMessage(isClosed, currentMa) {
     if (isClosed) {
-      return 'Closed circuit! Electrical current flows from the battery through the wires and switch to light the bulb.';
+      const mode = CIRCUIT_MODES[state.circuitMode] || CIRCUIT_MODES.series;
+      return `Closed circuit (${mode.label})! Current is flowing at ~${currentMa} mA with ${state.voltage}V.`;
     }
     if (!state.batteryConnected) return 'Open circuit: Battery is disconnected — no voltage source available.';
     if (!state.wiresConnected) return 'Open circuit: Wires are disconnected — the current path is broken.';
@@ -142,12 +169,20 @@ export function mountCircuitSimulator(root) {
       state.bulbConnected &&
       state.switchClosed;
 
+    const mode = CIRCUIT_MODES[state.circuitMode] || CIRCUIT_MODES.series;
+    const currentMa = isClosed ? Math.round((state.voltage / mode.resistance) * 1000) : 0;
+    const brightness = isClosed ? Math.min(0.85, 0.25 + (currentMa / 900) * 0.6) : 0;
+
+    voltageVal.textContent = `${state.voltage}V`;
+    voltageSlider.value = String(state.voltage);
+    modeSelect.value = state.circuitMode;
+
     badgeEl.textContent = isClosed ? 'CLOSED CIRCUIT' : 'OPEN CIRCUIT';
     badgeEl.classList.toggle('status-pill--active', isClosed);
-    messageEl.textContent = getStatusMessage(isClosed);
+    messageEl.textContent = getStatusMessage(isClosed, currentMa);
 
     metricState.textContent = isClosed ? 'Closed' : 'Open';
-    metricVoltage.textContent = isClosed ? '9V' : '0V';
+    metricVoltage.textContent = isClosed ? `${state.voltage}V (${currentMa}mA)` : '0V';
     metricBulb.textContent = isClosed ? 'ON 💡' : 'OFF';
 
     wirePaths.forEach((p) => {
@@ -160,7 +195,7 @@ export function mountCircuitSimulator(root) {
     batteryGroup.style.opacity = state.batteryConnected ? '1' : '0.35';
     bulbGroup.style.opacity = state.bulbConnected ? '1' : '0.35';
 
-    bulbHalo.setAttribute('opacity', isClosed ? '0.6' : '0');
+    bulbHalo.setAttribute('opacity', brightness.toFixed(2));
     bulbGlass.setAttribute('fill', isClosed ? '#fef08a' : '#e2e8f0');
     bulbGlass.setAttribute('stroke', isClosed ? '#eab308' : '#94a3b8');
     bulbFilament.setAttribute('stroke', isClosed ? '#b45309' : '#64748b');
@@ -184,6 +219,16 @@ export function mountCircuitSimulator(root) {
       state[key] = !state[key];
       updateUI();
     });
+  });
+
+  voltageSlider.addEventListener('input', () => {
+    state.voltage = Number(voltageSlider.value);
+    updateUI();
+  });
+
+  modeSelect.addEventListener('change', () => {
+    state.circuitMode = modeSelect.value;
+    updateUI();
   });
 
   container.querySelector('[data-sim-action="connect-all"]').addEventListener('click', () => {
