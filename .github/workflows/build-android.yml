@@ -13,7 +13,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -34,21 +34,32 @@ jobs:
       - name: Build web app
         run: npm run build
 
-      - name: Add Capacitor Android platform (if missing)
+      - name: Add and sync Capacitor Android platform
         run: |
           if [ ! -d "android" ]; then
             npx cap add android
           fi
           npx cap sync android
 
-      - name: Build Debug APK
+      - name: Build Debug APK with Gradle
         working-directory: android
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug
 
+      - name: Verify APK
+        run: |
+          APK_PATH="android/app/build/outputs/apk/debug/app-debug.apk"
+          if [ ! -f "$APK_PATH" ]; then
+            echo "ERROR: APK not found at $APK_PATH"
+            exit 1
+          fi
+          echo "APK verified successfully:"
+          ls -lh "$APK_PATH"
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: VirtualLab-Jr-debug-apk
+          name: VirtualLabJr-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
