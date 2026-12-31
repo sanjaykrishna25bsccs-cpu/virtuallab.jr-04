@@ -1,4 +1,5 @@
 import { getExperimentById } from '../experiments/index.js';
+import { renderCircuitSimulator } from '../experiments/simulations/circuitSimulator.js';
 import { escapeHtml } from '../utils/dom.js';
 import { getCategoryIcon, icon } from '../utils/icons.js';
 
@@ -31,7 +32,9 @@ export function renderExperimentScreen(experimentId) {
       <span class="icon-bubble icon-bubble--light">${icon(getCategoryIcon(experiment.category))}</span>
     </section>
 
-    <article class="card accent-blue">
+    ${experiment.id === 'electrical-circuits' ? renderCircuitSimulator() : ''}
+
+    <article class="card accent-blue" style="margin-top: 14px;">
       <h3>Guided Steps</h3>
       <ol class="step-list">
         ${experiment.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join('')}

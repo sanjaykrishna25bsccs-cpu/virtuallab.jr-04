@@ -3,6 +3,7 @@ import '../styles/components.css';
 import { renderHeader } from '../components/header.js';
 import { renderBottomNav } from '../components/bottomNav.js';
 import { experiments } from '../experiments/index.js';
+import { mountCircuitSimulator } from '../experiments/simulations/circuitSimulator.js';
 import { progressService } from '../services/progressService.js';
 import { storageService } from '../services/storageService.js';
 import { qs, qsa } from '../utils/dom.js';
@@ -199,6 +200,9 @@ async function renderApp() {
   bindEvents();
 
   if (currentRoute.name === 'experiment' && currentRoute.param) {
+    if (currentRoute.param === 'electrical-circuits') {
+      mountCircuitSimulator(appRoot);
+    }
     hydrateExperimentScreen(currentRoute.param);
   }
 }
