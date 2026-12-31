@@ -36,7 +36,7 @@ export function renderRoute(route, context = {}) {
     case 'splash':
       return renderSplashScreen();
     case 'welcome':
-      return renderWelcomeScreen();
+      return renderWelcomeScreen(context.onboardingStep ?? 0);
     case 'labs':
       return renderLabsScreen(context);
     case 'progress':

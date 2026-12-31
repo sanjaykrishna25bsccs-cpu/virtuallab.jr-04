@@ -692,6 +692,151 @@
   justify-content: center;
 }
 
+/* 3-Step Onboarding Screen */
+.onboarding-screen {
+  min-height: 100vh;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 20px 18px 32px;
+  padding-top: calc(20px + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.onboarding-screen__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.onboarding-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.onboarding-brand__logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  box-shadow: var(--shadow-sm);
+}
+
+.onboarding-brand__name {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--color-blue-900);
+}
+
+.onboarding-spacer {
+  width: 48px;
+}
+
+.onboarding-card {
+  background: var(--gradient-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 28px 22px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  animation: fadeSlideUp 0.35s ease-out both;
+}
+
+.onboarding-visual {
+  width: 112px;
+  height: 112px;
+  border-radius: 30px;
+  background: var(--gradient-hero);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 14px 30px rgba(91, 33, 182, 0.28);
+  animation: floatGentle 4.5s ease-in-out infinite;
+}
+
+.onboarding-visual__icon {
+  display: inline-flex;
+  font-size: 3rem;
+}
+
+.onboarding-card__title {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--color-blue-900);
+  letter-spacing: -0.02em;
+}
+
+.onboarding-card__desc {
+  max-width: 42ch;
+  font-size: 0.96rem;
+}
+
+.onboarding-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.onboarding-pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--color-blue-50);
+  border: 1px solid var(--color-blue-100);
+  color: var(--color-blue-700);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.onboarding-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.onboarding-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.onboarding-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background: #cbd5e1;
+  cursor: pointer;
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.onboarding-dot--active {
+  width: 28px;
+  background: var(--gradient-brand);
+}
+
+.onboarding-actions {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.onboarding-actions .btn {
+  width: 100%;
+  max-width: 320px;
+}
+
 @media (max-width: 480px) {
   .hero-card {
     flex-direction: column;

@@ -13,6 +13,7 @@ const appRoot = qs('#app');
 const initialHash = window.location.hash.replace(/^#/, '').trim();
 let currentRoute = initialHash ? parseRoute(initialHash) : { name: 'splash', param: null };
 let activeCategory = 'All';
+let onboardingStep = 0;
 let splashTimer = null;
 
 function navigateTo(rawRoute, { replaceHash = false } = {}) {
@@ -72,10 +73,38 @@ function bindEvents() {
     });
   }
 
+  const skipBtn = qs('[data-action="skip-onboarding"]', appRoot);
+  if (skipBtn) {
+    skipBtn.addEventListener('click', () => {
+      storageService.completeOnboarding();
+      onboardingStep = 0;
+      navigateTo('home');
+    });
+  }
+
+  const nextBtn = qs('[data-action="next-onboarding"]', appRoot);
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      onboardingStep += 1;
+      renderApp();
+    });
+  }
+
+  qsa('[data-onboarding-step]', appRoot).forEach((dot) => {
+    dot.addEventListener('click', () => {
+      const idx = Number(dot.getAttribute('data-onboarding-step'));
+      if (!Number.isNaN(idx)) {
+        onboardingStep = idx;
+        renderApp();
+      }
+    });
+  });
+
   const onboardingBtn = qs('[data-action="complete-onboarding"]', appRoot);
   if (onboardingBtn) {
     onboardingBtn.addEventListener('click', () => {
       storageService.completeOnboarding();
+      onboardingStep = 0;
       navigateTo('home');
     });
   }
@@ -99,7 +128,7 @@ function bindEvents() {
 
 async function renderApp() {
   if (isFullScreenRoute(currentRoute)) {
-    appRoot.innerHTML = renderRoute(currentRoute);
+    appRoot.innerHTML = renderRoute(currentRoute, { onboardingStep });
     bindEvents();
     if (currentRoute.name === 'splash') {
       scheduleSplashTransition();
