@@ -55,6 +55,13 @@ function bindEvents() {
     });
   });
 
+  qsa('[data-open-category]', appRoot).forEach((card) => {
+    card.addEventListener('click', () => {
+      activeCategory = card.getAttribute('data-open-category') || 'All';
+      navigateTo('labs');
+    });
+  });
+
   qsa('[data-category]', appRoot).forEach((chip) => {
     chip.addEventListener('click', () => {
       activeCategory = chip.getAttribute('data-category') || 'All';
