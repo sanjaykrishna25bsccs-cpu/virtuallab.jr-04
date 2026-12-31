@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [74ec8aa] - 2026-12-31 14:41:51 IST
+
+- **Progression**: `d58d5a9` --> `2952af6` --> `74ec8aa`
+- **Old Commit Hash**: `d58d5a9`
+- **New Commit Hash**: `74ec8aa`
+- **Timestamp (IST)**: `2026-12-31 14:41:51 IST`
+- **Commit Message**: `configure github actions and live deployment`
+
+### Progression Summary
+Added a separate `.github/workflows/deploy-pages.yml` workflow for deploying `dist/` to GitHub Pages with least-privilege permissions (`contents: read`, `pages: write`, `id-token: write`).
+Updated `.github/workflows/build-android.yml` with explicit `permissions: contents: read` while keeping Android APK builds independent from website deployment.
+Confirmed `vite.config.js` uses `base: './'` for compatibility with both GitHub Pages and Capacitor Android WebView.
+Verified both workflow files and a clean `vite build` output across all 36 modules.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__14-00-12.log` continues the VS Code session on `virtuallab.jr-04`.
+It records Prompt 27 requesting GitHub Pages deployment and separate GitHub Actions workflows for website deployment and APK generation.
+It also logs running `git add .` and invoking the commit progression command with message `configure github actions and live deployment`.
+The logged activity matches the 2 staged workflow files in this commit.
+
+---
+
 ## [d58d5a9] - 2026-12-31 14:35:18 IST
 
 - **Progression**: `6ca01e8` --> `b016a6a` --> `d58d5a9`
