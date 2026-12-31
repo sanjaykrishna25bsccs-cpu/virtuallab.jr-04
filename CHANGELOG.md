@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [78745ba] - 2026-12-31 13:12:04 IST
+
+- **Progression**: `297746a` --> `9edc16f` --> `78745ba`
+- **Old Commit Hash**: `297746a`
+- **New Commit Hash**: `78745ba`
+- **Timestamp (IST)**: `2026-12-31 13:12:04 IST`
+- **Commit Message**: `implement onboarding experience`
+
+### Progression Summary
+Upgraded `src/screens/welcomeScreen.js` into a three-step onboarding experience introducing Experiments, Digital Lab Notebooks, and Quizzes.
+Added Skip, Next, and Get Started controls along with clickable progress indicator dots wired through `src/scripts/main.js` and `src/scripts/router.js`.
+Styled the onboarding layout, floating gradient icon visual, highlight pills, and responsive CTA in `src/styles/components.css`.
+Verified a clean `vite build` output with zero errors.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__13-00-00.log` (1.5 KB) continues the VS Code session on `virtuallab.jr-04`.
+It records Prompt 7 requesting three onboarding screens for experiments, notebooks, and quizzes with Skip, Next, and Get Started buttons.
+It also logs running `git add .` and invoking the commit progression command with message `implement onboarding experience`.
+The logged activity aligns directly with the 5 staged files in this commit.
+
+---
+
 ## [297746a] - 2026-12-31 13:09:57 IST
 
 - **Progression**: `713c9aa` --> `0b19959` --> `297746a`
