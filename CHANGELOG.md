@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [6ca01e8] - 2026-12-31 14:30:25 IST
+
+- **Progression**: `4ed379f` --> `7f362c9` --> `6ca01e8`
+- **Old Commit Hash**: `4ed379f`
+- **New Commit Hash**: `6ca01e8`
+- **Timestamp (IST)**: `2026-12-31 14:30:25 IST`
+- **Commit Message**: `configure capacitor android platforms`
+
+### Progression Summary
+Updated `capacitor.config.json` with Android platform settings, `SplashScreen`, and `StatusBar` plugin configurations using `com.virtuallabjr.app` and `VirtualLab.Jr`.
+Created `.github/workflows/build-android.yml` to build the debug APK in the cloud via GitHub Actions (Node.js 22, Java 21, Android SDK, Gradle) without requiring local Android Studio or SDK.
+Documented the cloud build pipeline, splash/status bar settings, and minimal permissions in `docs/android-config.md`.
+Verified a clean `vite build` output with zero errors across all 36 modules.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__14-00-12.log` (4.6 KB) continues the VS Code session on `virtuallab.jr-04`.
+It records Prompt 25 requesting Capacitor Android configuration with package ID `com.virtuallabjr.app`, app name, splash/icons, permissions, and cloud building without a local Android SDK.
+It also logs running `git add .` and invoking the commit progression command with message `configure capacitor android platforms`.
+The logged activity matches the 4 staged files in this commit.
+
+---
+
 ## [4ed379f] - 2026-12-31 14:27:30 IST
 
 - **Progression**: `12ed08a` --> `d2ca3cf` --> `4ed379f`
