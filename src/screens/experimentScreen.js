@@ -39,9 +39,30 @@ export function renderExperimentScreen(experimentId) {
     ${experiment.id === 'plant-growth' ? renderPlantSimulator() : ''}
 
     <article class="card accent-blue" style="margin-top: 14px;">
-      <h3>Guided Steps</h3>
+      <h3>Aim</h3>
+      <p>${escapeHtml(experiment.aim || experiment.objective)}</p>
+    </article>
+
+    <div class="grid" style="margin-top: 14px;">
+      <article class="card accent-purple">
+        <h3>Materials</h3>
+        <ul class="info-list">
+          ${(experiment.materials || []).map((item) => `<li>${escapeHtml(item)}</li>`).join('')}
+        </ul>
+      </article>
+
+      <article class="card accent-indigo">
+        <h3>Safety Information</h3>
+        <ul class="info-list safety-list">
+          ${(experiment.safety || []).map((item) => `<li>${escapeHtml(item)}</li>`).join('')}
+        </ul>
+      </article>
+    </div>
+
+    <article class="card accent-blue" style="margin-top: 14px;">
+      <h3>Procedure</h3>
       <ol class="step-list">
-        ${experiment.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join('')}
+        ${(experiment.procedure || experiment.steps).map((step) => `<li>${escapeHtml(step)}</li>`).join('')}
       </ol>
       <div class="action-row">
         <button type="button" class="btn btn--sm" data-action="mark-complete" data-experiment-id="${escapeHtml(experiment.id)}">
@@ -49,6 +70,20 @@ export function renderExperimentScreen(experimentId) {
         </button>
       </div>
     </article>
+
+    <div class="grid" style="margin-top: 14px;">
+      <article class="card accent-violet">
+        <h3>Observations</h3>
+        <ul class="info-list">
+          ${(experiment.observations || []).map((item) => `<li>${escapeHtml(item)}</li>`).join('')}
+        </ul>
+      </article>
+
+      <article class="card accent-blue">
+        <h3>Result</h3>
+        <p>${escapeHtml(experiment.result || '')}</p>
+      </article>
+    </div>
 
     <article class="card accent-purple" style="margin-top: 14px;">
       <h3>${icon('note')} Lab Notes</h3>

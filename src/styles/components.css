@@ -452,6 +452,18 @@
   margin-bottom: 10px;
 }
 
+.info-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.safety-list li {
+  color: #7c2d12;
+}
+
 .step-list {
   margin: 4px 0 0;
   padding: 0;
