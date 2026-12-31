@@ -47,7 +47,7 @@ export function renderRoute(route, context = {}) {
     case 'notebooks':
       return renderNotebooksScreen(context);
     case 'quizzes':
-      return renderQuizzesScreen();
+      return renderQuizzesScreen(context);
     case 'profile':
       return renderProfileScreen(context);
     case 'progress':

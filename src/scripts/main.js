@@ -16,6 +16,8 @@ const appRoot = qs('#app');
 const initialHash = window.location.hash.replace(/^#/, '').trim();
 let currentRoute = initialHash ? parseRoute(initialHash) : { name: 'splash', param: null };
 let activeCategory = 'All';
+let quizCategory = 'All';
+let quizAnswers = {};
 let onboardingStep = 0;
 let splashTimer = null;
 
@@ -127,25 +129,28 @@ function bindEvents() {
     });
   }
 
+  qsa('[data-quiz-category]', appRoot).forEach((chip) => {
+    chip.addEventListener('click', () => {
+      quizCategory = chip.getAttribute('data-quiz-category') || 'All';
+      renderApp();
+    });
+  });
+
+  const retryQuizBtn = qs('[data-action="retry-quiz"]', appRoot);
+  if (retryQuizBtn) {
+    retryQuizBtn.addEventListener('click', () => {
+      quizAnswers = {};
+      renderApp();
+    });
+  }
+
   qsa('[data-quiz-choice]', appRoot).forEach((btn) => {
     btn.addEventListener('click', () => {
       const quizId = btn.getAttribute('data-quiz-id');
       const choice = btn.getAttribute('data-quiz-choice');
-      const answer = btn.getAttribute('data-quiz-answer');
-      const statusEl = qs(`[data-quiz-status="${quizId}"]`, appRoot);
-      const feedbackEl = qs(`[data-quiz-feedback="${quizId}"]`, appRoot);
-      const isCorrect = choice === answer;
-
-      qsa(`[data-quiz-id="${quizId}"]`, appRoot).forEach((optBtn) => {
-        optBtn.classList.remove('chip--active', 'quiz-option--correct', 'quiz-option--wrong');
-      });
-
-      btn.classList.add(isCorrect ? 'quiz-option--correct' : 'quiz-option--wrong');
-      if (statusEl) statusEl.textContent = isCorrect ? 'Correct ✓' : 'Try Again';
-      if (feedbackEl) {
-        feedbackEl.textContent = isCorrect
-          ? `Great job! "${answer}" is correct.`
-          : `Not quite — give another option a try!`;
+      if (quizId && choice) {
+        quizAnswers = { ...quizAnswers, [quizId]: choice };
+        renderApp();
       }
     });
   });
@@ -244,6 +249,8 @@ async function renderApp() {
       <main class="app-content">
         ${renderRoute(currentRoute, {
           category: activeCategory,
+          quizCategory,
+          quizAnswers,
           summary,
           notes,
           notesCount: notes.length,
