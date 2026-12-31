@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [f2b5adb] - 2026-12-31 13:02:56 IST
+
+- **Progression**: `5c8027c` --> `a5ede27` --> `f2b5adb`
+- **Old Commit Hash**: `5c8027c`
+- **New Commit Hash**: `f2b5adb`
+- **Timestamp (IST)**: `2026-12-31 13:02:56 IST`
+- **Commit Message**: `create application architecture`
+
+### Progression Summary
+Created a modular vanilla JS architecture documented in `docs/architecture.md` with clear layers for components, screens, services, experiment modules, and utilities.
+Added reusable `experimentCard` and `statCard` components, `dom` and `format` utilities, and IndexedDB-backed `storageService` and `progressService`.
+Split experiments into dedicated modules under `src/experiments/modules/` with barrel lookup helpers in `src/experiments/index.js`.
+Added `experimentScreen.js`, upgraded routing for `#experiment/<id>`, wired category filters and local lab notes, and verified a clean `vite build`.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__13-00-00.log` (258 B) continues the session from `2026-12-31__12-27-05.log` (2.9 KB).
+It records the Prompt 4 request to build a modular architecture with reusable components, screens, services, experiment modules, and utilities.
+It also logs running `git add .` and invoking the commit progression command with message `create application architecture`.
+The logged activity matches the 22 staged files in this commit.
+
+---
+
 ## [5c8027c] - 2026-12-31 12:58:36 IST
 
 - **Progression**: `2e2ffb2` --> `1da9329` --> `5c8027c`
