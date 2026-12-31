@@ -1291,6 +1291,12 @@
   accent-color: var(--color-purple-600);
 }
 
+.nb-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 @media (max-width: 480px) {
   .hero-card {
     flex-direction: column;

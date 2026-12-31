@@ -165,6 +165,61 @@ function bindEvents() {
       }
     });
   }
+
+  const nbForm = qs('[data-nb-form]', appRoot);
+  if (nbForm) {
+    const expSelect = qs('[data-nb-exp]', nbForm);
+    const titleInput = qs('[data-nb-title]', nbForm);
+    const contentInput = qs('[data-nb-content]', nbForm);
+    const formTitle = qs('[data-nb-form-title]', appRoot);
+    const submitBtn = qs('[data-nb-submit]', nbForm);
+    const cancelBtn = qs('[data-nb-cancel]', nbForm);
+    const statusEl = qs('[data-nb-status]', nbForm);
+
+    nbForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const experimentId = expSelect.value;
+      const title = titleInput.value.trim();
+      const content = contentInput.value.trim();
+      if (!experimentId || !content) return;
+      try {
+        await storageService.saveNote(experimentId, content, title);
+        renderApp();
+      } catch {
+        if (statusEl) statusEl.textContent = 'Storage unavailable';
+      }
+    });
+
+    cancelBtn.addEventListener('click', () => {
+      nbForm.reset();
+      if (formTitle) formTitle.textContent = 'Add Notebook Entry';
+      if (submitBtn) submitBtn.textContent = 'Save Entry';
+      cancelBtn.hidden = true;
+    });
+
+    qsa('[data-nb-edit]', appRoot).forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const experimentId = btn.getAttribute('data-nb-edit');
+        const note = await storageService.getNote(experimentId).catch(() => null);
+        if (!note) return;
+        expSelect.value = note.experimentId;
+        titleInput.value = note.title || '';
+        contentInput.value = note.content || '';
+        if (formTitle) formTitle.textContent = 'Edit Notebook Entry';
+        if (submitBtn) submitBtn.textContent = 'Update Entry';
+        cancelBtn.hidden = false;
+        contentInput.focus();
+      });
+    });
+
+    qsa('[data-nb-delete]', appRoot).forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const experimentId = btn.getAttribute('data-nb-delete');
+        await storageService.deleteNote(experimentId).catch(() => {});
+        renderApp();
+      });
+    });
+  }
 }
 
 async function renderApp() {

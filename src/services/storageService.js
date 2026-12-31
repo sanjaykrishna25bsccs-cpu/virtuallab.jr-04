@@ -76,11 +76,21 @@ export const storageService = {
     return (await withStore(STORE_NOTES, 'readonly', (store) => store.getAll())) || [];
   },
 
-  async saveNote(experimentId, content) {
+  async saveNote(experimentId, content, title = '') {
     if (!this.isAvailable()) return null;
     return withStore(STORE_NOTES, 'readwrite', (store) =>
-      store.put({ experimentId, content, updatedAt: new Date().toISOString() })
+      store.put({
+        experimentId,
+        title: title || '',
+        content,
+        updatedAt: new Date().toISOString()
+      })
     );
+  },
+
+  async deleteNote(experimentId) {
+    if (!this.isAvailable()) return null;
+    return withStore(STORE_NOTES, 'readwrite', (store) => store.delete(experimentId));
   },
 
   isFirstTimeUser() {
