@@ -5,6 +5,7 @@ import { renderBottomNav } from '../components/bottomNav.js';
 import { experiments } from '../experiments/index.js';
 import { mountCircuitSimulator } from '../experiments/simulations/circuitSimulator.js';
 import { mountReactionSimulator } from '../experiments/simulations/reactionSimulator.js';
+import { mountPlantSimulator } from '../experiments/simulations/plantSimulator.js';
 import { progressService } from '../services/progressService.js';
 import { storageService } from '../services/storageService.js';
 import { qs, qsa } from '../utils/dom.js';
@@ -206,6 +207,9 @@ async function renderApp() {
     }
     if (currentRoute.param === 'chemical-reactions') {
       mountReactionSimulator(appRoot);
+    }
+    if (currentRoute.param === 'plant-growth') {
+      mountPlantSimulator(appRoot);
     }
     hydrateExperimentScreen(currentRoute.param);
   }

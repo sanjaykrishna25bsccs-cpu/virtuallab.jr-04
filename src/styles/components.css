@@ -1252,6 +1252,33 @@
   }
 }
 
+/* Plant Growth Simulator */
+.plant-scene {
+  background: linear-gradient(180deg, #eff6ff 0%, #f5f3ff 100%);
+}
+
+.plant-svg {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+}
+
+.plant-stem,
+.plant-part {
+  transition: all 0.35s ease;
+}
+
+.plant-sliders {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.plant-sliders input[type="range"] {
+  width: 100%;
+  accent-color: var(--color-purple-600);
+}
+
 @media (max-width: 480px) {
   .hero-card {
     flex-direction: column;
