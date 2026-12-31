@@ -4,8 +4,11 @@ import { renderProgressScreen } from '../screens/progressScreen.js';
 import { renderExperimentScreen } from '../screens/experimentScreen.js';
 import { renderSplashScreen } from '../screens/splashScreen.js';
 import { renderWelcomeScreen } from '../screens/welcomeScreen.js';
+import { renderNotebooksScreen } from '../screens/notebooksScreen.js';
+import { renderQuizzesScreen } from '../screens/quizzesScreen.js';
+import { renderProfileScreen } from '../screens/profileScreen.js';
 
-const STATIC_ROUTES = new Set(['splash', 'welcome', 'home', 'labs', 'progress']);
+const STATIC_ROUTES = new Set(['splash', 'welcome', 'home', 'labs', 'notebooks', 'quizzes', 'profile', 'progress']);
 
 export function parseRoute(rawHash = window.location.hash) {
   const cleaned = rawHash.replace(/^#/, '').trim();
@@ -24,7 +27,9 @@ export function getInitialRoute() {
 }
 
 export function getNavRoute(route) {
-  return route.name === 'experiment' ? 'labs' : route.name;
+  if (route.name === 'experiment') return 'labs';
+  if (route.name === 'progress') return 'profile';
+  return route.name;
 }
 
 export function isFullScreenRoute(route) {
@@ -39,6 +44,12 @@ export function renderRoute(route, context = {}) {
       return renderWelcomeScreen(context.onboardingStep ?? 0);
     case 'labs':
       return renderLabsScreen(context);
+    case 'notebooks':
+      return renderNotebooksScreen(context);
+    case 'quizzes':
+      return renderQuizzesScreen();
+    case 'profile':
+      return renderProfileScreen(context);
     case 'progress':
       return renderProgressScreen(context);
     case 'experiment':

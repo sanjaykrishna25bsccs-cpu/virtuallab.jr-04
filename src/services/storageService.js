@@ -71,6 +71,11 @@ export const storageService = {
     return (await withStore(STORE_NOTES, 'readonly', (store) => store.get(experimentId))) || null;
   },
 
+  async getAllNotes() {
+    if (!this.isAvailable()) return [];
+    return (await withStore(STORE_NOTES, 'readonly', (store) => store.getAll())) || [];
+  },
+
   async saveNote(experimentId, content) {
     if (!this.isAvailable()) return null;
     return withStore(STORE_NOTES, 'readwrite', (store) =>

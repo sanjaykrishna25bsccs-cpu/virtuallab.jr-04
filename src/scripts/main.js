@@ -116,6 +116,37 @@ function bindEvents() {
     });
   }
 
+  const replayBtn = qs('[data-action="replay-onboarding"]', appRoot);
+  if (replayBtn) {
+    replayBtn.addEventListener('click', () => {
+      onboardingStep = 0;
+      navigateTo('welcome');
+    });
+  }
+
+  qsa('[data-quiz-choice]', appRoot).forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const quizId = btn.getAttribute('data-quiz-id');
+      const choice = btn.getAttribute('data-quiz-choice');
+      const answer = btn.getAttribute('data-quiz-answer');
+      const statusEl = qs(`[data-quiz-status="${quizId}"]`, appRoot);
+      const feedbackEl = qs(`[data-quiz-feedback="${quizId}"]`, appRoot);
+      const isCorrect = choice === answer;
+
+      qsa(`[data-quiz-id="${quizId}"]`, appRoot).forEach((optBtn) => {
+        optBtn.classList.remove('chip--active', 'quiz-option--correct', 'quiz-option--wrong');
+      });
+
+      btn.classList.add(isCorrect ? 'quiz-option--correct' : 'quiz-option--wrong');
+      if (statusEl) statusEl.textContent = isCorrect ? 'Correct ✓' : 'Try Again';
+      if (feedbackEl) {
+        feedbackEl.textContent = isCorrect
+          ? `Great job! "${answer}" is correct.`
+          : `Not quite — give another option a try!`;
+      }
+    });
+  });
+
   const saveNoteBtn = qs('[data-action="save-note"]', appRoot);
   if (saveNoteBtn) {
     saveNoteBtn.addEventListener('click', async () => {
@@ -143,14 +174,23 @@ async function renderApp() {
     return;
   }
 
-  const summary = await progressService.getSummary(experiments.length);
+  const [summary, notes] = await Promise.all([
+    progressService.getSummary(experiments.length),
+    storageService.getAllNotes().catch(() => [])
+  ]);
   const navRoute = getNavRoute(currentRoute);
 
   appRoot.innerHTML = `
     <div class="app-shell">
-      ${renderHeader()}
+      ${renderHeader(navRoute)}
       <main class="app-content">
-        ${renderRoute(currentRoute, { category: activeCategory, summary })}
+        ${renderRoute(currentRoute, {
+          category: activeCategory,
+          summary,
+          notes,
+          notesCount: notes.length,
+          onboardingStep
+        })}
       </main>
       ${renderBottomNav(navRoute)}
     </div>

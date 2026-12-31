@@ -128,6 +128,9 @@ p {
 }
 
 @media (min-width: 768px) {
+  .app-shell {
+    padding-bottom: 24px;
+  }
   .app-content {
     padding: 26px 24px;
   }
