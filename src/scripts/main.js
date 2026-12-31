@@ -6,6 +6,7 @@ import { experiments } from '../experiments/index.js';
 import { mountCircuitSimulator } from '../experiments/simulations/circuitSimulator.js';
 import { mountReactionSimulator } from '../experiments/simulations/reactionSimulator.js';
 import { mountPlantSimulator } from '../experiments/simulations/plantSimulator.js';
+import { QUIZ_ITEMS } from '../screens/quizzesScreen.js';
 import { progressService } from '../services/progressService.js';
 import { storageService } from '../services/storageService.js';
 import { qs, qsa } from '../utils/dom.js';
@@ -145,11 +146,17 @@ function bindEvents() {
   }
 
   qsa('[data-quiz-choice]', appRoot).forEach((btn) => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', async () => {
       const quizId = btn.getAttribute('data-quiz-id');
       const choice = btn.getAttribute('data-quiz-choice');
       if (quizId && choice) {
         quizAnswers = { ...quizAnswers, [quizId]: choice };
+        const qItem = QUIZ_ITEMS.find((q) => q.id === quizId);
+        if (qItem) {
+          const catQuestions = QUIZ_ITEMS.filter((q) => q.category === qItem.category);
+          const correct = catQuestions.filter((q) => quizAnswers[q.id] === q.answer).length;
+          await storageService.saveQuizScore(qItem.category, correct, catQuestions.length).catch(() => {});
+        }
         renderApp();
       }
     });
@@ -237,9 +244,10 @@ async function renderApp() {
     return;
   }
 
-  const [summary, notes] = await Promise.all([
+  const [summary, notes, quizScores] = await Promise.all([
     progressService.getSummary(experiments.length),
-    storageService.getAllNotes().catch(() => [])
+    storageService.getAllNotes().catch(() => []),
+    storageService.getAllQuizScores().catch(() => [])
   ]);
   const navRoute = getNavRoute(currentRoute);
 
@@ -251,6 +259,7 @@ async function renderApp() {
           category: activeCategory,
           quizCategory,
           quizAnswers,
+          quizScores,
           summary,
           notes,
           notesCount: notes.length,

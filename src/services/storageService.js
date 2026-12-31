@@ -1,7 +1,8 @@
 const DB_NAME = 'virtuallab_jr_db';
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 const STORE_PROGRESS = 'progress';
 const STORE_NOTES = 'notes';
+const STORE_QUIZ = 'quizScores';
 const ONBOARDING_KEY = 'virtuallab_jr_onboarded';
 
 function openDatabase() {
@@ -20,6 +21,9 @@ function openDatabase() {
       }
       if (!db.objectStoreNames.contains(STORE_NOTES)) {
         db.createObjectStore(STORE_NOTES, { keyPath: 'experimentId' });
+      }
+      if (!db.objectStoreNames.contains(STORE_QUIZ)) {
+        db.createObjectStore(STORE_QUIZ, { keyPath: 'category' });
       }
     };
 
@@ -91,6 +95,18 @@ export const storageService = {
   async deleteNote(experimentId) {
     if (!this.isAvailable()) return null;
     return withStore(STORE_NOTES, 'readwrite', (store) => store.delete(experimentId));
+  },
+
+  async getAllQuizScores() {
+    if (!this.isAvailable()) return [];
+    return (await withStore(STORE_QUIZ, 'readonly', (store) => store.getAll())) || [];
+  },
+
+  async saveQuizScore(category, correct, total) {
+    if (!this.isAvailable()) return null;
+    return withStore(STORE_QUIZ, 'readwrite', (store) =>
+      store.put({ category, correct, total, updatedAt: new Date().toISOString() })
+    );
   },
 
   isFirstTimeUser() {
