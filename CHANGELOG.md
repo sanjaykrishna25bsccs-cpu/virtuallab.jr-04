@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5c8027c] - 2026-12-31 12:58:36 IST
+
+- **Progression**: `2e2ffb2` --> `1da9329` --> `5c8027c`
+- **Old Commit Hash**: `2e2ffb2`
+- **New Commit Hash**: `5c8027c`
+- **Timestamp (IST)**: `2026-12-31 12:58:36 IST`
+- **Commit Message**: `configure project dependencies`
+
+### Progression Summary
+Installed `@capacitor/core`, `@capacitor/android`, and `@capacitor/cli` (v9.2.1) and updated `package-lock.json`.
+Created `capacitor.config.json` setting `appName` to `VirtualLab.Jr`, `appId` to `com.virtuallabjr.app`, `webDir` to `dist`, and `androidScheme` to `https`.
+Added npm scripts (`cap:copy`, `cap:sync`, `cap:android:add`, `cap:android:sync`) to `package.json`.
+Verified a clean `vite build` output (`dist/`), `cap --version` (`9.2.1`), and `cap doctor` dependency checks without local Android Studio or SDK.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__12-27-05.log` (2.7 KB) captures the continued VS Code session on `virtuallab.jr-04`.
+It records the Prompt 3 request to configure Vite, npm, and Capacitor with app name `VirtualLab.Jr` and package ID `com.virtuallabjr.app`.
+It also logs typing `git add .` and invoking the commit progression command with message `configure project dependencies`.
+The logged activity matches the staged `capacitor.config.json`, `package.json`, `package-lock.json`, and log file in this commit.
+
+---
+
 ## [2e2ffb2] - 2026-12-31 12:54:25 IST
 
 - **Progression**: `f6638cf` --> `6b9addb` --> `2e2ffb2`
