@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [d58d5a9] - 2026-12-31 14:35:18 IST
+
+- **Progression**: `6ca01e8` --> `b016a6a` --> `d58d5a9`
+- **Old Commit Hash**: `6ca01e8`
+- **New Commit Hash**: `d58d5a9`
+- **Timestamp (IST)**: `2026-12-31 14:35:18 IST`
+- **Commit Message**: `CONFIGURE CLOUD ANDROID APK BUILD`
+
+### Progression Summary
+Updated `.github/workflows/build-android.yml` to run on `ubuntu-latest` with Node.js 22, Java 21 (Temurin), and the Android SDK.
+Builds the debug APK using `./gradlew assembleDebug` and includes an explicit APK verification step checking `android/app/build/outputs/apk/debug/app-debug.apk`.
+Uploads the artifact using `actions/upload-artifact@v4` named `VirtualLabJr-APK` with `if-no-files-found: error`.
+Supports both automatic builds on push to `main` and manual builds via `workflow_dispatch`.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__14-00-12.log` continues the VS Code session on `virtuallab.jr-04`.
+It records Prompt 26 requesting a GitHub Actions workflow to build, verify, and upload `VirtualLabJr-APK` using Ubuntu, Node.js 22, Java 21, and Android SDK.
+It also logs committing the workflow with message `CONFIGURE CLOUD ANDROID APK BUILD`.
+The logged activity matches the 2 staged files in this commit.
+
+---
+
 ## [6ca01e8] - 2026-12-31 14:30:25 IST
 
 - **Progression**: `4ed379f` --> `7f362c9` --> `6ca01e8`
