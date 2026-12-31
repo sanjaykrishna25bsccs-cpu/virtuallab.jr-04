@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">VirtualLab.Jr</string>
+    <string name="title_activity_main">VirtualLab.Jr</string>
+    <string name="package_name">com.virtuallabjr.app</string>
+    <string name="custom_url_scheme">com.virtuallabjr.app</string>
+</resources>
