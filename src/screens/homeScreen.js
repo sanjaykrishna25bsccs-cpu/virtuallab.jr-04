@@ -1,7 +1,11 @@
-import { experiments } from '../experiments/registry.js';
+import { experiments, getCategories } from '../experiments/index.js';
+import { renderStatCard } from '../components/statCard.js';
+import { formatPercent } from '../utils/format.js';
 
-export function renderHomeScreen() {
-  const categories = [...new Set(experiments.map((exp) => exp.category))];
+export function renderHomeScreen({ summary } = {}) {
+  const categories = getCategories();
+  const completed = summary?.completed ?? 0;
+  const total = experiments.length;
 
   return `
     <section class="hero-card">
@@ -14,6 +18,11 @@ export function renderHomeScreen() {
       <button type="button" class="btn" data-route="labs">Open Virtual Labs</button>
     </section>
 
+    <div class="grid grid--stats" style="margin-bottom: 16px;">
+      ${renderStatCard({ label: 'Modules', value: total, hint: `${categories.length} categories` })}
+      ${renderStatCard({ label: 'Completed', value: completed, hint: formatPercent(completed, total) })}
+    </div>
+
     <h3 class="section-title">Lab Categories</h3>
     <div class="grid">
       ${categories
@@ -21,7 +30,7 @@ export function renderHomeScreen() {
           (category) => `
         <article class="card">
           <h4>${category}</h4>
-          <p class="muted">Interactive experiments ready for the next build phase.</p>
+          <p class="muted">Modular experiments ready to open and explore.</p>
         </article>
       `
         )

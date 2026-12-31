@@ -1,0 +1,79 @@
+const DB_NAME = 'virtuallab_jr_db';
+const DB_VERSION = 1;
+const STORE_PROGRESS = 'progress';
+const STORE_NOTES = 'notes';
+
+function openDatabase() {
+  return new Promise((resolve, reject) => {
+    if (typeof indexedDB === 'undefined') {
+      reject(new Error('IndexedDB is not supported in this environment.'));
+      return;
+    }
+
+    const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+    request.onupgradeneeded = (event) => {
+      const db = event.target.result;
+      if (!db.objectStoreNames.contains(STORE_PROGRESS)) {
+        db.createObjectStore(STORE_PROGRESS, { keyPath: 'experimentId' });
+      }
+      if (!db.objectStoreNames.contains(STORE_NOTES)) {
+        db.createObjectStore(STORE_NOTES, { keyPath: 'experimentId' });
+      }
+    };
+
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+async function withStore(storeName, mode, operation) {
+  const db = await openDatabase();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(storeName, mode);
+    const store = tx.objectStore(storeName);
+    const result = operation(store);
+
+    tx.oncomplete = () => {
+      db.close();
+      resolve(result?.result ?? result);
+    };
+    tx.onerror = () => {
+      db.close();
+      reject(tx.error);
+    };
+  });
+}
+
+export const storageService = {
+  isAvailable() {
+    return typeof indexedDB !== 'undefined';
+  },
+
+  async getAllProgress() {
+    if (!this.isAvailable()) return [];
+    return (await withStore(STORE_PROGRESS, 'readonly', (store) => store.getAll())) || [];
+  },
+
+  async getProgress(experimentId) {
+    if (!this.isAvailable()) return null;
+    return (await withStore(STORE_PROGRESS, 'readonly', (store) => store.get(experimentId))) || null;
+  },
+
+  async saveProgress(record) {
+    if (!this.isAvailable()) return null;
+    return withStore(STORE_PROGRESS, 'readwrite', (store) => store.put(record));
+  },
+
+  async getNote(experimentId) {
+    if (!this.isAvailable()) return null;
+    return (await withStore(STORE_NOTES, 'readonly', (store) => store.get(experimentId))) || null;
+  },
+
+  async saveNote(experimentId, content) {
+    if (!this.isAvailable()) return null;
+    return withStore(STORE_NOTES, 'readwrite', (store) =>
+      store.put({ experimentId, content, updatedAt: new Date().toISOString() })
+    );
+  }
+};

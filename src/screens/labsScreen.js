@@ -1,24 +1,39 @@
-import { experiments } from '../experiments/registry.js';
+import { getCategories, getExperimentsByCategory } from '../experiments/index.js';
+import { renderExperimentCard } from '../components/experimentCard.js';
+import { escapeHtml } from '../utils/dom.js';
 
-export function renderLabsScreen() {
+export function renderLabsScreen({ category = 'All', summary } = {}) {
+  const categories = ['All', ...getCategories()];
+  const filtered = getExperimentsByCategory(category);
+  const progressMap = new Map((summary?.records || []).map((rec) => [rec.experimentId, rec]));
+
   return `
     <h2 class="section-title">Virtual Labs</h2>
     <p class="muted" style="margin-bottom: 12px;">
-      Select a science module to explore. Interactive simulations will be added step by step.
+      Filter by science category and open a module to view guided steps and lab notes.
     </p>
-    <div class="grid">
-      ${experiments
-        .map(
-          (exp) => `
-        <article class="card">
-          <span class="badge">${exp.category} • ${exp.level}</span>
-          <h3>${exp.title}</h3>
-          <p class="muted">${exp.summary}</p>
-          <span class="muted">Status: ${exp.status}</span>
-        </article>
-      `
-        )
+
+    <div class="filter-row" role="tablist" aria-label="Filter experiments by category">
+      ${categories
+        .map((cat) => {
+          const isActive = cat === category;
+          return `
+            <button
+              type="button"
+              class="chip ${isActive ? 'chip--active' : ''}"
+              data-category="${escapeHtml(cat)}"
+              role="tab"
+              aria-selected="${isActive ? 'true' : 'false'}"
+            >
+              ${escapeHtml(cat)}
+            </button>
+          `;
+        })
         .join('')}
+    </div>
+
+    <div class="grid">
+      ${filtered.map((exp) => renderExperimentCard(exp, progressMap.get(exp.id))).join('')}
     </div>
   `;
 }
