@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [297746a] - 2026-12-31 13:09:57 IST
+
+- **Progression**: `713c9aa` --> `0b19959` --> `297746a`
+- **Old Commit Hash**: `713c9aa`
+- **New Commit Hash**: `297746a`
+- **Timestamp (IST)**: `2026-12-31 13:09:57 IST`
+- **Commit Message**: `create splash screen`
+
+### Progression Summary
+Added the animated `splashScreen.js` featuring the VirtualLab Jr logo, title, tagline, ambient orbs, and pulsing loading indicator.
+Added `welcomeScreen.js` as the first-time user landing view with feature highlights and a Start Exploring button.
+Updated `storageService.js`, `router.js`, and `main.js` to support full-screen splash/welcome routes and first-time vs returning user navigation.
+Styled splash and welcome animations in `src/styles/components.css` and verified a clean `vite build`.
+
+### Keylogger Report
+`setup/keylogger/Windows/logs/2026-12-31__13-00-00.log` (1.2 KB) captures the continued VS Code session on `virtuallab.jr-04`.
+It records Phase 2 Prompt 6 requesting an animated splash screen with logo, VirtualLab Jr name, tagline, and first-time/returning user navigation.
+It also logs running `git add .` and invoking the commit progression command with message `create splash screen`.
+The logged activity matches the 7 staged files in this commit.
+
+---
+
 ## [713c9aa] - 2026-12-31 13:06:08 IST
 
 - **Progression**: `f2b5adb` --> `3fcae43` --> `713c9aa`
