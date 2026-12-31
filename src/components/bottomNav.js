@@ -1,7 +1,9 @@
+import { icon } from '../utils/icons.js';
+
 const NAV_ITEMS = [
-  { id: 'home', label: 'Home', icon: '🏠' },
-  { id: 'labs', label: 'Labs', icon: '🧪' },
-  { id: 'progress', label: 'Progress', icon: '📊' }
+  { id: 'home', label: 'Home', iconName: 'home' },
+  { id: 'labs', label: 'Labs', iconName: 'labs' },
+  { id: 'progress', label: 'Progress', iconName: 'progress' }
 ];
 
 export function renderBottomNav(activeRoute) {
@@ -14,7 +16,7 @@ export function renderBottomNav(activeRoute) {
         data-route="${item.id}"
         aria-current="${isActive ? 'page' : 'false'}"
       >
-        <span class="bottom-nav__icon" aria-hidden="true">${item.icon}</span>
+        <span class="bottom-nav__icon">${icon(item.iconName)}</span>
         <span>${item.label}</span>
       </button>
     `;
