@@ -82,6 +82,22 @@ p {
   margin: 0;
 }
 
+h1,
+h2,
+h3,
+h4 {
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-purple-500);
+  outline-offset: 2px;
+}
+
 .section-title {
   font-size: 1.2rem;
   font-weight: 800;

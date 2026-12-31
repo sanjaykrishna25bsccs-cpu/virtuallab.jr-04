@@ -1297,6 +1297,34 @@
   gap: 10px;
 }
 
+/* UI Polish: subtle active press & loading shimmer */
+.btn:active,
+.chip:active,
+.quick-nav__item:active,
+.category-card:active {
+  transform: scale(0.98);
+}
+
+.card {
+  will-change: transform;
+}
+
+.loading-shimmer {
+  background: linear-gradient(90deg, #eff6ff 25%, #ede9fe 50%, #eff6ff 75%);
+  background-size: 200% 100%;
+  animation: shimmerSlide 1.4s ease-in-out infinite;
+  border-radius: var(--radius-sm);
+}
+
+@keyframes shimmerSlide {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
 /* Responsive optimizations for Android phones, tablets, and desktops */
 .card,
 .hero-card,
